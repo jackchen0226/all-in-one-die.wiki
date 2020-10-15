@@ -1,6 +1,6 @@
 # Weekly Progress report for Week 1 (2020/09/28 - 2020/10/4)
 
-## Progress:
+# Progress:
 
 ### Created Team Trihards: Hannah Mortimer, Devon Mickels, Jack Chen, Nicole Fellows
 
@@ -19,13 +19,13 @@ Came up with three ideas for the practicum project
 3)	Mini piano: A single button sensor that could be attuned to a specific note that you set it as. There would be buttons to adjust the tone to get the note the user wants, and then when the “key” button is pushed, it would play that set tone.
 
 
-## Next Week:
+# Next Week:
 - Need to get feedback on all in one dice idea to make sure it would meet project requirements.
 - Need to ask about preferred Project Progress tracker during class on Thurs Oct 8.
 - Meeting planned for Sat. Oct. 10 at 12 PM
 - Will go over requirements for HW 2
 
 
-## Issues:
+# Issues:
 
 Can’t move forward with dice project until feedback is received. 
