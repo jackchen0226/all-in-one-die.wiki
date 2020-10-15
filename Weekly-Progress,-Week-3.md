@@ -1,0 +1,1 @@
+# Weekly Progress Report for Week 3 (2020/10/12 - 2020/10/18)
