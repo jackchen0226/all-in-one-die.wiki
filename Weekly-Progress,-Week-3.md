@@ -17,5 +17,6 @@ HW 3 is to write the Product Design Specification. The last portion of the assig
 - TBA meeting next week to compile sections and review entire PDS.
 
 # Issues:
+Slight miscommunication about homework assignments resulting in documents not being turned into D2L. All assignments must also be submitted to D2l moving forward.\
 Some fleshing out is still needed for describing the high level system architecture.\
 Need to create a solid test plan for the weeks ahead. 
