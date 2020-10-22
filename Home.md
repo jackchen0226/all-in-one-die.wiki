@@ -1,4 +1,4 @@
-##Welcome to the All-in-One-Die wiki! <br />
+Welcome to the All-in-One-Die wiki! <br />
 <br />
 **Team Members:** <br />
 Devon Mickels <br />
