@@ -10,7 +10,7 @@ The need for varying value dice is frequently felt by the tabletop gaming commun
 
 Looking at what is available in the market for tabletop gaming, no handheld devices that match this design's functionality currently exist. There are some simple boards capable of displaying a roll on LEDs but those don’t have a practical application for gaming. The biggest competition comes from dice rolling apps and websites. While these offer a quick solution to being able to roll dice of different values, it lacks the hands on feel many gamers enjoy. Arguably, there are digital versions of games, but the type of customers this device is for want something they can physically play with. A big selling point of the device is the novelty of it and having a tangible accessory to improve the gaming experience.
 
-Going over early projects of cost of production, it would cost about $232.00 to manufacture 100 boards, equating to about $2.00 a board, added components and batteries brings the total up to about $20.00 per board. Using this production cost, and considering the limited batch being made, the device would be sold for about $40.00-$50.00. This cost could be brought down if it were being mass produced.
+Going over early projections of the cost of production, it would cost about $232.00 to manufacture 100 boards, equating to about $2.00 a board, added components and batteries brings the total up to about $20.00 per board. Using this production cost, and considering the limited batch being made, the device would be sold for about $40.00-$50.00. This cost could be brought down if it were being mass produced.
 
 
 ## Requirements
