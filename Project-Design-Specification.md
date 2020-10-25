@@ -19,9 +19,10 @@ This project MUST:
 * Be fully enclosed in a case with the exception of inputs
 * Have an on/off switch
 * Have an audio device to play a sound effect upon rolling a 1
-* Have an accelerometer
+* Have a way to detect shaking of the die (accelerometer)
 * Have a screen that displays the result of the roll.
 * Be portable and battery powered with replaceable batteries
+* Battery power lasts at least 1 hour
 
 This project SHOULD:
 * Have rechargeable batteries
