@@ -10,3 +10,5 @@ The schematic currently has everything but the user input, ie the buttons / pote
 
 ![image](https://cdn.discordapp.com/attachments/758774692181442581/774460360300167189/unknown.png)
 Preliminary Board Layout V3
+
+Final Edits needed, add potentiometer for user input, also replace speaker pin with a buzzer
