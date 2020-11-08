@@ -1,6 +1,8 @@
+Current Revision: 2020-11-07 (v3.1)
+
 ## Executive Summary / Concept of Operations
 
-All-in-One-Die is an extra large die that you can shake with your own two hands! Large enough to be larger than your average d6 or d20, and it ‘rolls’ when you shake it. Additionally when a 1 is rolled, an extremely negative sound* will be played. This is for those who enjoy tabletop gaming and want a fun novelty item that is interactive. 
+All-in-One-Die is an extra-large die that you can shake with your own two hands! Large enough to be bigger than your average d6 or d20, and it ‘rolls’ when you shake it. When a 1 is rolled, an extremely negative sound* will be played. Perfect for those who enjoy tabletop gaming and want a fun interactive novelty item. 
 
 \*Not family friendly, may involve swearing
 
@@ -19,13 +21,19 @@ This project MUST:
 * Be fully enclosed in a case with the exception of inputs
 * Have an on/off switch
 * Have an audio device to play a sound effect upon rolling a 1
-* Have a way to detect shaking of the die (accelerometer)
+* Have a way to detect shaking of the die
 * Have a screen that displays the result of the roll.
-* Be portable and battery powered with replaceable batteries
+* Be portable and battery-powered with replaceable batteries
 * Battery power lasts at least 1 hour
+* Contain a processor
+* Be live documented on Github Wiki
 
 This project SHOULD:
-* Have rechargeable batteries
+* Have rechargeable batteries 
+* Be created on a PCB that is as small as possible
+* Contain mostly hand solder surface mount components on the board
+* Have documentation and issues tracked on Github
+
 
 ## System Architecture
 ### High-Level Diagram
