@@ -27,7 +27,7 @@ This table summarizes the main pinout changes from the schematic to real-world i
 | Accel. SDO/SO  | 12            | MISO               | 19                |
 
 
-The `LCD SDA and SCL` connected to the I2C interface require somewhere on the bus to have external pullups because the ESP32 does not have internal pullups. Two 1K ohm resistors where used to accomplish this, however if more devices I2C were placed on the bus and/or if the I2C bus operates at a faster clock, this value may need to increase as the account for the additional capacitive load<sup>[1]</sup>.
+The `LCD SDA and SCL` connected to the I2C interface require somewhere on the bus to have external pullups because the ESP32 does not have internal pullups. Two 1K ohm resistor pullups on the SCL and SDA used to accomplish this. However if more I2C devices were placed on the bus and/or if the I2C bus operates at a faster clock, then we may need to increase the resistance of each pullup as the account for the additional capacitive load<sup>[1]</sup>.
 
 Additionally, all of the used devices (Adafruit LIS3DH accelerometer and SSD1306) both can support either 3.3V or 5V logic, so the change in supply voltage that the ESP32 uses compared to the Uno does not need to be worried about.
 
