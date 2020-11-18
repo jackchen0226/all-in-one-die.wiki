@@ -4,6 +4,8 @@
 
 ![Table of the Bill of Materials used in the PCB... because making tables in Markdown is hard](https://media.discordapp.net/attachments/758774692181442581/778522627844079626/unknown.png?width=960&height=540)
 
+https://github.com/jackchen0226/all-in-one-die/tree/main/docs/Bill%20of%20Materials
+
 ## Links to various components
 ### Passive components
 * Cap 0.1uF <https://www.mouser.com/ProductDetail/KEMET/C0603X104K5RAC3316?qs=PzGy0jfpSMver6vEANBjUA%3D%3D>
