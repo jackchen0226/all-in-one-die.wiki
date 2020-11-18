@@ -2,7 +2,7 @@
 
 # PCB Bill of Materials
 
-![Table of the Bill of Materials used in the PCB... because making tables in Markdown is hard](https://media.discordapp.net/attachments/758774692181442581/776399392197836800/unknown.png?width=960&height=442)
+![Table of the Bill of Materials used in the PCB... because making tables in Markdown is hard](https://media.discordapp.net/attachments/758774692181442581/778522627844079626/unknown.png?width=960&height=540)
 
 ## Links to various components
 ### Passive components
@@ -15,6 +15,9 @@
 * Resistor 1K <https://www.mouser.com/ProductDetail/Vishay-Dale/RCC06031K00FKEA?qs=sGAEpiMZZMtlubZbdhIBINZyO39%252BOXIfPVP5mE%2FLgUo%3D>
 * Power LED (the TX, RX LED end with 4500 instead of 4100) <https://www.mouser.com/ProductDetail/VCC/LTH3MM12VFR4100?qs=Mv7BduZupUhznjtoVCBbVQ%3D%3D>
 * (L2) 33mH <https://www.mouser.com/ProductDetail/Murata-Electronics/LQW18AS33NJ0CD?qs=B6kkDfuK7%2FBxhLXLrxlYwQ%3D%3D>
+* (C15) 10uF <https://www.mouser.com/ProductDetail/TDK/CGA3E1X7T0G106M080AC?qs=sGAEpiMZZMsh%252B1woXyUXj34sxNWs20QAHmHcYvEWYGI%3D>
+* (R3) 100 Resistor <https://www.mouser.com/ProductDetail/Vishay-Dale/RCC0603100RFKEA?qs=sGAEpiMZZMtlubZbdhIBINZyO39%252BOXIfMh0DS6XcVj8%3D>
+
 
 ### ICs and single use components
 * USB to serial chip <https://www.mouser.com/ProductDetail/FTDI/FT232RL-REEL?qs=D1%2FPMqvA103RC6OU6bKtoA%3D%3D>
@@ -24,11 +27,12 @@
 * Buzzer <https://www.mouser.com/ProductDetail/TDK/SD1209T5-A1?qs=6QK9sRmt5TllZYgulSSkFw%3D%3D>
 * Switch <https://www.mouser.com/ProductDetail/Omron-Electronics/B3F-1000?qs=lK7M36XCk6JQHckSc1xIsg%3D%3D>
 * Diode <https://www.mouser.com/ProductDetail/Diodes-Incorporated/1N4004-T?qs=e%2FRqmsgwm9h5YfUmULbvEw%3D%3D>
+* Accelerometer <https://www.mouser.com/ProductDetail/STMicroelectronics/LIS3DHTR?qs=6la6oa3D8xzhXYax3cEo4w%3D%3D>
+* 7-pin headers <https://www.mouser.com/ProductDetail/Harwin/M20-9770746?qs=Jph8NoUxIfW4IDi91nhySw%3D%3D>
+* (ICSP) 2x3-pin header <https://www.mouser.com/ProductDetail/Harwin/M20-9980346?qs=%2Fha2pyFadugpDTU623Z7cOn94IPgrKYxpsSsFXjhjuIUvhMLOEYbRg%3D%3D>
+* 2-pin jumper header <https://www.mouser.com/ProductDetail/Harwin/M20-9990246?qs=%2Fha2pyFaduiXJxN7aDGirbxqdyhVq5pmtKpTydx04Ewn6SNnO8w53Q%3D%3D>
+* 16-MHz crystal <https://www.mouser.com/ProductDetail/Murata-Electronics/CSTNE16M0V51Z000R0?qs=xZ%2FP%252Ba9zWqYJTgLasPOhOA==>
 
-### Other components to find replacements or change in PCB
-* Accelerometer
-* Pin headers
-* 16 MHz crystal
 
 
 # Bill of Materials for Breadboard Prototype (WIP):
