@@ -14,7 +14,7 @@ Hannah has been working more on the box design for the 3D enclosure as well as a
 - Hannah will continue to do more design on the 3D print of the enclosure.
 - Devon will obtain advice from the board layout peer review and modify the board accordingly.
 - Jack will begun further testing of the breadboard prototype.
-- Nicole will 
+- Nicole will generate the schedule to be turned in.
 
 # Issues:
 - Most of the previous components used in the PCB design were out of stock or did not contain manufacturing part numbers, so many of them needed to be replaced. 
