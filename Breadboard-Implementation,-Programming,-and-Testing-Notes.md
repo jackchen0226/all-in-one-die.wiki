@@ -131,14 +131,15 @@ void write_out(int curr_state, bool shaking, int roll)
 
 }
 ```
+IMPORTANT TO NOTE: the size of each character in the standard font is 6 pixels wide, 8 pixels tall. On a 128 x 64 display, this allows 21 x 8 characters.
 
 To use this function, you'd enter something like the following:
 ```
-	write_out(4, false, 2);	// In d4 mode, currently not shaking, a roll of 2 was obtained
-	write_out(6, false, 3);	// In d6 mode, currently not shaking, a roll of 3 was obtained
+write_out(4, false, 2);	// In d4 mode, currently not shaking, a roll of 2 was obtained
+write_out(6, false, 3);	// In d6 mode, currently not shaking, a roll of 3 was obtained
 
-	write_out(10, true, 0); // In d10 mode, currently shaking
-	write_out(10, true, 9); // In d10 mode, currently shaking
+write_out(10, true, 0); // In d10 mode, currently shaking
+write_out(10, true, 9); // In d10 mode, currently shaking
 ``` 
 
 Die mode as well as obtained roll would be obtained and calculated in `loop()` but outside of `write_out()`.
@@ -148,5 +149,79 @@ Die mode as well as obtained roll would be obtained and calculated in `loop()` b
 TODO: flesh out section
 
 You can use click() to set an interrupt on a specified G-force, as well as setClick() to set how long the interrupt lasts. We can read the interrupt pin to determine shaking duration. Alternatively grab the value from click() and keep checking until it changes.
+
+
+### Buzzer
+
+TODO: flesh out section
+
+On a normal Arduino, a piezo buzzer can easily be used using the `tone()` function and passing in the GPIO pin number, the integer frequency to play at, and (optionally) the duration. `noTone()` is used to stop the tone from being played.
+```
+	tone(GPIO_PIN, FREQUENCY);
+	tone(GPIO_PIN, FREQUENCY, DURATION);
+
+	// examples
+	tone(15, 147);			// On pin 15, play at a tone of 147 Hz
+	tone(15, 440, 1000);	// On pin 15, play at a tone of 440 Hz for 1000 ms
+
+	noTone(15);				// Stop pin 15 from playing a tone
+```
+
+However the ESP32 does not have the tone functions implemented within its library. Thankfully the piezo buzzer generates a sound based off of a pulse width modulation (PWM) signal in which the GPIO pin rapidly changes from 0 to 1 at a specified frequency and duty cycle. Many devices work off of PWM signals, LEDs adjust their luminescence, buzzers plays sounds at the specified frequency. 
+
+For the case of an ESP32, a PWM signal can be controlled on a GPIO pin by setting up a digital channel and mapping it to a GPIO. Then the user can modify the frequency and duty cycle of the PWM signal on the digital channel which directly affects the GPIO pin. The syntax works like a following:
+
+```
+#define BUZZER_PIN 	15		// Buzzer pin
+#define BUZZER_FREQ	2000	// Initial PWM frequency
+#define BUZZER_CH	0		// Digital channel to be mapped to a buzzer
+#define RES 		8		// Resolution of the channel for duty cycle
+
+void setup() {
+	// Configure the digital buzzer
+	ledcSetup(BUZZER_CH, BUZZER_FREQ, RES);
+	// Attach channel to physical pin
+	ledcAttachPin(BUZZER_PIN, BUZZER_CH);
+
+	// Manually set the duty cycle of the PWM to 50% (half of the max of 2^RES)
+	ledcWrite(BUZZER_CH, 125);
+
+	// Play a tone on the digital channel for 63 ms then stop for 63 ms
+	ledcWriteTone(BUZZER_CH, 147);
+	delay(63);
+	ledcWriteTone(BUZZER_CH, LOW);
+	delay(63);
+	// Play another and stop
+	ledcWriteTone(BUZZER_CH, 440);
+	delay(63);
+	ledcWriteTone(BUZZER_CH, LOW);
+	delay(63);
+}
+```
+
+Since the pattern played is hard set, we can run a simple function that contains both the general arduino code. To maintain capability for compilation on ESP32, we could comment out the function using `tone()` and un-comment out the function using `ledcWriteTone()`
+
+```
+// Comment if an ESP32 is used
+void play_sound() {
+	// pattern using tone() and noTone()
+}
+
+void play_sound_esp32() {
+	// pattern using ledcWriteTone()
+}
+```
+
+The pattern to be played is a 1/4 measure on a 120 bpm, 4/4 signature song. Note that these frequencies can be doubled or halved to increase or decrease an octave.
+| Actual Freq. [Hz] | Rounded Freq. [Hz] | Duration [ms] |
+|-------------------|--------------------|---------------|
+| 146.83            | 147                | 63            |
+| OFF               | OFF                | 63            |
+| 146.83            | 147                | 63            |
+| OFF               | OFF                | 63            |
+| 293.66            | 294                | 125           |
+| OFF               | OFF                | 125           |
+| 220.00            | 220                | 250           |
+| OFF               | OFF                | N/A           |
 ***
 [1] H. Doug, *Microprocessor System Design - Hardware, Programming, and Interfacing*, 2020
