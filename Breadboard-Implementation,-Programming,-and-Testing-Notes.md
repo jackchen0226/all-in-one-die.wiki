@@ -43,7 +43,7 @@ Before compiling and uploading the code that Nicole has written, each component 
 6. Adafruit LIS3DH accelerometer library https://learn.adafruit.com/adafruit-lis3dh-triple-axis-accelerometer-breakout/arduino
 
 
-### SSC1306 OLED Display
+### SSD1306 OLED Display
 In development, 2 versions of this display will be used. In the PCB, connections for a 5 pin SPI based display were implemented, and during prototyping a 2 wire I2C based display. Thankfully the Adafruit_SSD1306 library can easily support both types of interfacing through the creation of the `display` class.
 
 ```
@@ -143,13 +143,14 @@ write_out(10, true, 9); // In d10 mode, currently shaking
 ``` 
 
 Die mode as well as obtained roll would be obtained and calculated in `loop()` but outside of `write_out()`.
+***
 
 ### Accelerometer
 
 TODO: flesh out section
 
 You can use click() to set an interrupt on a specified G-force, as well as setClick() to set how long the interrupt lasts. We can read the interrupt pin to determine shaking duration. Alternatively grab the value from click() and keep checking until it changes.
-
+***
 
 ### Buzzer
 
