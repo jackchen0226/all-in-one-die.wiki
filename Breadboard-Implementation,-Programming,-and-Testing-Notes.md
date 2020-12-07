@@ -131,16 +131,17 @@ void write_out(int curr_state, bool shaking, int roll)
 
 }
 ```
-IMPORTANT TO NOTE: the size of each character in the standard font is 6 pixels wide, 8 pixels tall. On a 128 x 64 display, this allows 21 x 8 characters.
+IMPORTANT TO NOTE: the size of each character in the standard font is 8 pixels tall, 6 pixels wide. On a 128 x 64 display, this allows 21 x 8 characters.
+
 
 To use this function, you'd enter something like the following:
-```
-write_out(4, false, 2);	// In d4 mode, currently not shaking, a roll of 2 was obtained
-write_out(6, false, 3);	// In d6 mode, currently not shaking, a roll of 3 was obtained
 
-write_out(10, true, 0); // In d10 mode, currently shaking
-write_out(10, true, 9); // In d10 mode, currently shaking
-``` 
+`write_out(4, false, 2);	// In d4 mode, currently not shaking, a roll of 2 was obtained`
+`write_out(6, false, 3);	// In d6 mode, currently not shaking, a roll of 3 was obtained`
+
+`write_out(10, true, 0); // In d10 mode, currently shaking`
+`write_out(10, true, 9); // In d10 mode, currently shaking`
+
 
 Die mode as well as obtained roll would be obtained and calculated in `loop()` but outside of `write_out()`.
 ***
@@ -149,12 +150,56 @@ Die mode as well as obtained roll would be obtained and calculated in `loop()` b
 
 TODO: flesh out section
 
-You can use click() to set an interrupt on a specified G-force, as well as setClick() to set how long the interrupt lasts. We can read the interrupt pin to determine shaking duration. Alternatively grab the value from click() and keep checking until it changes.
+The LIS3DH accelerometer is wired using a SPI interface. Just like the SSD1306 display, the LIS3DH has an Adafruit library to interface with it. Using a software SPI, we use the accelerometer CS, SCL, SDA, and SDO. In the code, they are represented as LIS3DH_CS, LIS3DH_CLK, LIS3DH_MOSI, LIS3DH_MISO respectively. To set it up, we'd first need boilerplate to begin the interface on an address. 
+
+For our application, we also need to set up an "interrupt" after a specified G-force is detected, specify a data sampling rate on the chip itself, and then determine the duration of the and intensity of the G-force to generate the interrupt as well as how long the interrupt is sustained high.
+
+```
+Adafruit_LIS3DH lis = Adafruit_LIS3DH(LIS3DH_CS, LIS3DH_MOSI, LIS3DH_MISO, LIS3DH_CLK);		// Instantiate accelerometer
+
+void setup() {
+	if (! lis.begin(0x18)) {	// An address, Component Testing Note 3 mentions this can be 0x19 for alt. i2c addr.
+		// Couldn't start
+		while(1) yield();
+	}
+
+	lis.setRange(LIS2DH_RANGE_2_G);		// Specified G-force can be 2, 4, 8, or 16
+
+	lis.setDataRate(LIS3DH_DATARATE_25_HZ);		// Datarate iused for sampling and timing. Can be 1, 10, 25, 50, 100, 200, 400 Hz
+
+	lis.setClick(1, CLICK_THRESHOLD, CLICKLIMIT, CLICKLATENCY, CLICKWINDOW);	// Single click interrupt.
+}
+```
+
+After setup, you can use `lis.getClick()` to set an interrupt on the specified G-force. For the inputs during setup in `setClick()`, the value CLICKLIMIT determines the duration of acceleration is maintained before click is generated, and the value CLICKLATENCY determines the duration that the interrupt or click is maintained high before set back to low. CLICKWINDOW determines the duration after an interrupt is set back to low before another latency windows can be detected and another interrupt generated. CLICK_THRESHOLD is essentially a magic number where higher is more useful for lower G-forces, we'll be using CLICKWINDOW=125 from Nicole's testing.
+
+All of these timing values are determined based on the specified data rate. To get the time in seconds, divide the values by the datarate in Hz. The values to be used is CLICKLIMT=13, and a CLICKLATENCY=50 to get 0.5s and 2s respectively. Therefore one would need to shake for at least 0.5s to detect shaking, and the shaking animation would play for 2s.
+
+To get a click, one can either read an interrupt pin, or run `lis.getClick()`. For our case, because the interrupt pin is not used in the PCB, we would implement using the getClick method.
+
+While we could hook the click detection just to the display, we also want to make sure the shaking lingers for a bit. This occurs when the click transitions from 1 -> 0, this means when a click was NOT detected and the previous click WAS detected, then we need to make sure that the die result lingers for a bit.
+
+```
+uint8_t click = 0;
+click = lis.getClick();
+
+if (!(click & 0x30)) {			// click definitely not generated when bit 4 or 5 are not set
+								// obtained from tapdemo example
+	// no click occurred now
+
+}
+else if (click & 0x10) {		// click generated when when bit 4 is set
+	// click occurred, currently rolling
+}
+
+if (/*previous click and currently no click*/) {		// Determine transition from 1 -> 0
+	// display roll and wait for some time
+}
+
+```
 ***
 
 ### Buzzer
-
-TODO: flesh out section
 
 On a normal Arduino, a piezo buzzer can easily be used using the `tone()` function and passing in the GPIO pin number, the integer frequency to play at, and (optionally) the duration. `noTone()` is used to stop the tone from being played.
 ```
@@ -224,5 +269,7 @@ The pattern to be played is a 1/4 measure on a 120 bpm, 4/4 signature song. Note
 | OFF               | OFF                | 125           |
 | 220.00            | 220                | 250           |
 | OFF               | OFF                | N/A           |
-***
+
+## Full Implementation Notes
+
 [1] H. Doug, *Microprocessor System Design - Hardware, Programming, and Interfacing*, 2020
