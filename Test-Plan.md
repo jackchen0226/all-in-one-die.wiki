@@ -1,4 +1,4 @@
-Current Revision 2020-12-07 (v1.2)
+Current Revision 2020-12-07 (v2.0)
 
 # Table of Contents
 1. [Introduction](#intro1)
@@ -165,5 +165,6 @@ Given x number of shakes, how often does each number appear? Is the design prope
 ![randomness](https://media.discordapp.net/attachments/681360533823553639/785750451156811796/randomness_test.PNG)
 ***
 ### Revision History
-* Version 1.1 - 12/06/20
-* Version 1.2 - 12/07/20
+* Version 1.1 - 12/06/2020
+* Version 1.2 - 12/07/2020
+* Version 2.0 - 12/07/2020. Added images
