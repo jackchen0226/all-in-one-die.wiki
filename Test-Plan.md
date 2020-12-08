@@ -74,7 +74,7 @@ In addition, ensure that the your setup contains the necessary test files pulled
 
 ## 4.0, Unit Tests <a name="unit4"></a>
 ### 4.1, Power Test
-Plug in batteries, ensure ~4.8-5V and 3.3V pins are supplying proper power. 
+Plug in batteries, ensure 4.8-5V and 3.3V pins are supplying proper power. 
 * Test Equipment:   
 	* Voltmeter 
 	* 6V(4 AAA batteries) battery case
