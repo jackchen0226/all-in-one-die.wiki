@@ -158,5 +158,5 @@ Given x number of shakes, how often does each number appear? Is the design prope
 	* Determine if values reoccur after rolling ‘n’ times, turning the device off, and rolling ‘n’ times again.
 ***
 ### Revision History
-Version 1.1 - 12/06/20
-Version 1.2 - 12/07/20
+* Version 1.1 - 12/06/20
+* Version 1.2 - 12/07/20
