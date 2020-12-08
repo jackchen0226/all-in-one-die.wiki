@@ -105,7 +105,7 @@ The sensor must respond to shakes with over -/+ 2g of force, other lighter motio
 	* Time the length of interrupts.
 	* Compare the sensor to an accelerometer on a phone. 
 
-## 4.4, `write_out()` LCD Display Test
+### 4.4, `write_out()` LCD Display Test
 The `write_out(int curr_state, bool shaking, int roll)` function should display properly to the LCD display based on the inputs
 * Test Equipment:
 	* LCD Display
