@@ -19,7 +19,9 @@ Current Revision 2020-12-07 (v1.2)
 The all-in-one-gaming-die is a device that is able to sense motion via an accelerometer and in response roll a digital die; the results are displayed on a LCD. Switching between different die values is achieved with a potentiometer and in the case of a 1 plays a negative tone. 
 
 ### Objectives <a name="obj1"></a>
-This document is a comprehesive list of tests cases, the plans needed to execute the test cases, and the equipment and personnel to run the test plans. The objective is to have all unit tests pass for each sensor and actuator (accelerometer, potentiometer, OLED screen, buzzer), integration tests to connect these modules together, and functionality tests to ensure the system produces random rolls.
+This document is a comprehensive list of tests cases, the plans needed to execute the test cases, and the equipment and personnel to run the test plans. The objective is to have all unit tests pass for each sensor and actuator (accelerometer, potentiometer, OLED screen, buzzer), integration tests to connect these modules together, and functionality tests to ensure the system produces random rolls. Some tests cases of import have more in-depth test plans. Templates of these test plans can be seen in `tests/`. 
+
+https://github.com/jackchen0226/all-in-one-die/tree/main/tests 
 
 ## Reference Documents <a name="ref2"></a>
 ### Design Documentation <a name="designref2"></a>
@@ -37,7 +39,7 @@ Personnel requirements require at least 1 person to have a level of understandin
 
 Some equipment marked as optional but are not required to execute these test cases.
 
-All tests REQUIRE an arduino Uno or ESP32
+All tests REQUIRE an Arduino Uno or ESP32.
 ### Equipment <a name="equip3"></a>
 * Arduino Uno or ESP32
 * Voltmeter
@@ -105,6 +107,9 @@ The sensor must respond to shakes with over -/+ 2g of force, other lighter motio
 	* Time the length of interrupts.
 	* Compare the sensor to an accelerometer on a phone. 
 
+![image of accelerometer](https://media.discordapp.net/attachments/681360533823553639/785750454310797332/accel_test.PNG)
+
+
 ### 4.4, `write_out()` LCD Display Test
 The `write_out(int curr_state, bool shaking, int roll)` function should display properly to the LCD display based on the inputs
 * Test Equipment:
@@ -156,6 +161,8 @@ Given x number of shakes, how often does each number appear? Is the design prope
 * Objectives:
 	* Check to see what percentage of values show up for rolling ‘n’ times.
 	* Determine if values reoccur after rolling ‘n’ times, turning the device off, and rolling ‘n’ times again.
+
+![randomness](https://media.discordapp.net/attachments/681360533823553639/785750451156811796/randomness_test.PNG)
 ***
 ### Revision History
 * Version 1.1 - 12/06/20
