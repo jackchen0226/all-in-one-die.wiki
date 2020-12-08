@@ -10,6 +10,9 @@ Board Schematic V6 - Current Version
 ![image](https://media.discordapp.net/attachments/681360533823553639/785682624991461406/Layout_V6.png)
 Board Layout V6 - Current Version
 
+![Jack's breadboard prototype, v2. now with 1000000% more accelerometer and buzzer.](https://media.discordapp.net/attachments/758774692181442581/777365374467440690/20201114_185110.jpg?width=960&height=413)
+Breadboard V1.1
+
 ## Layout progression 
 
 ![image](https://cdn.discordapp.com/attachments/758774692181442581/771902184421589012/20201030_180257.jpg)
