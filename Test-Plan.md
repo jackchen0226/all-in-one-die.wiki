@@ -1,4 +1,4 @@
-Current Revision 2020-12-07 (v0.1)
+Current Revision 2020-12-07 (v1.2)
 
 # Table of Contents
 1. [Introduction](#intro1)
@@ -156,3 +156,7 @@ Given x number of shakes, how often does each number appear? Is the design prope
 * Objectives:
 	* Check to see what percentage of values show up for rolling ‘n’ times.
 	* Determine if values reoccur after rolling ‘n’ times, turning the device off, and rolling ‘n’ times again.
+***
+### Revision History
+Version 1.1 - 12/06/20
+Version 1.2 - 12/07/20
