@@ -1,4 +1,4 @@
-
+Current Revision 2020-11-17 (v3.0)
 
 # PCB Bill of Materials
 
