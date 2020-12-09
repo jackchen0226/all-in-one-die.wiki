@@ -137,9 +137,11 @@ IMPORTANT TO NOTE: the size of each character in the standard font is 8 pixels t
 To use this function, you'd enter something like the following:
 
 `write_out(4, false, 2);	// In d4 mode, currently not shaking, a roll of 2 was obtained`
+
 `write_out(6, false, 3);	// In d6 mode, currently not shaking, a roll of 3 was obtained`
 
 `write_out(10, true, 0); // In d10 mode, currently shaking`
+
 `write_out(10, true, 9); // In d10 mode, currently shaking`
 
 
